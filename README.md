@@ -46,4 +46,4 @@ This repository is for downloads, news and reports. The source code is not here:
 
 After Display is an independent product, not affiliated with or endorsed by Meta, Microsoft or NVIDIA.
 
-<sub>Picture made on a PC with the same light code as the app; it is not a recording from the headset. Scenes from [Pepper&Carrot](https://www.peppercarrot.com) (David Revoy, Morevna Project) and [Morevna](https://morevnaproject.org) (Morevna Project), adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).</sub>
+<sub>**Picture credits:** scenes from the [Pepper&Carrot](https://www.peppercarrot.com) motion comic, episode 6, “The Potion Contest” (Morevna Project, based on the webcomic by David Revoy), and from [Morevna](https://morevnaproject.org), episode 3 (Morevna Project), both [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We cropped them and added the light around the screen; the pictures in `images` are under the same license. The authors do not endorse this product. Made on a PC with the same light code as the app; not a recording from the headset.</sub>
