@@ -1,0 +1,49 @@
+<div align="center">
+
+[English](README.md) · **Português**
+
+# After Display Streamer
+
+### A parte do PC do After Display, o app que põe o seu PC numa tela gigante no Meta Quest, com a luz dela enchendo o quarto.
+
+[**Baixar para Windows**](../../releases/latest/download/AfterDisplay-Streamer-Setup.exe) · [afterdisplay.com](https://afterdisplay.com/pt/) · [Ajuda](https://afterdisplay.com/pt/help/)
+
+<img src="images/cover.webp" width="900" alt="Um filme numa tela com a borda derretendo na própria luz">
+
+</div>
+
+O Streamer é gratuito. Ele manda a imagem e o som do seu PC para o app **After Display** no headset, e não faz nada sem ele.
+
+## Instalar
+
+1. Baixe e abra o **AfterDisplay-Streamer-Setup.exe**.
+2. Abra o After Display no headset. Ele mostra um número de 6 dígitos.
+3. Digite o número no PC. Daí em diante os dois se acham sozinhos.
+
+O Windows pode mostrar um aviso azul, porque o programa é novo. Confira se o arquivo veio desta página, clique em **Mais informações** e depois em **Executar assim mesmo**.
+
+## O que precisa
+
+| | |
+|---|---|
+| **Headset** | Meta Quest 2, Pro, 3 ou 3S, com o app After Display. Até agora, testado no 3S. |
+| **PC** | Windows 10 ou 11, 64 bits |
+| **Rede** | PC e headset na mesma. Melhor com o PC no cabo e o headset no Wi-Fi de 5 GHz ou 6 GHz. |
+| **3D e quadros por IA** | Uma placa NVIDIA e mais uns 2 GB para baixar. O resto funciona sem ela. |
+| **Telas extras** | O driver gratuito de tela virtual [SudoVDA](https://github.com/SudoMaker/SudoVDA) |
+
+## Privacidade
+
+Imagem, som e comandos passam criptografados entre o seu PC e o seu headset, dentro da sua própria rede. Sem conta, sem anúncio e sem servidor nosso. [Política de privacidade](https://afterdisplay.com/pt/privacy/)
+
+## Deu problema?
+
+Olhe primeiro a [página de ajuda](https://afterdisplay.com/pt/help/). Se não estiver lá, [abra uma issue](../../issues) e diga qual é o headset, a placa de vídeo e a versão do Windows. As issues são públicas: não ponha dados pessoais.
+
+## Sobre esta página
+
+Este repositório serve para baixar, ver as novidades e relatar problemas. O código não está aqui: o After Display é um produto comercial, e os termos estão em [LICENSE](LICENSE). As partes feitas por outros estão em [AVISOS.md](AVISOS.md).
+
+O After Display é um produto independente, sem ligação com a Meta, a Microsoft ou a NVIDIA.
+
+<sub>Imagem feita no PC com o mesmo código de luz do app; não é gravação do headset. Cenas de [Pepper&Carrot](https://www.peppercarrot.com) (David Revoy, Morevna Project) e [Morevna](https://morevnaproject.org) (Morevna Project), adaptadas sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).</sub>
