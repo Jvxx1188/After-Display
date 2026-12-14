@@ -44,6 +44,6 @@ Olhe primeiro a [página de ajuda](https://afterdisplay.com/pt/help/). Se não e
 
 Este repositório serve para baixar, ver as novidades e relatar problemas. O código não está aqui: o After Display é um produto comercial, e os termos estão em [LICENSE](LICENSE). As partes feitas por outros estão em [AVISOS.md](AVISOS.md).
 
-O After Display é um produto independente, sem ligação com a Meta, a Microsoft ou a NVIDIA.
+O After Display é um produto independente.
 
 <sub>**Créditos das imagens:** cenas do motion comic de [Pepper&Carrot](https://www.peppercarrot.com), episódio 6, “The Potion Contest” (Morevna Project, a partir da webcomic de David Revoy), e de [Morevna](https://morevnaproject.org), episódio 3 (Morevna Project), os dois [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Nós recortamos as cenas e pusemos a luz em volta da tela; as imagens da pasta `images` seguem a mesma licença. Os autores não apoiam nem recomendam este produto. Feito no PC com o mesmo código de luz do app; não é gravação do headset.</sub>
