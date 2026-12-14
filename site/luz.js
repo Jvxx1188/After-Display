@@ -8,7 +8,9 @@
   stop.addEventListener("click", () => (film.paused ? film.play() : film.pause()));
   film.addEventListener("play", name);
   film.addEventListener("pause", name);
-  if (calm) { film.removeAttribute("autoplay"); film.pause(); }
+  // It plays from the start. Where the browser does not let it (saving battery), the first touch does.
+  const start = () => film.play().catch(() => addEventListener("pointerdown", (e) => { if (e.target !== stop) film.play().catch(() => {}); }, { once: true }));
+  start();
   name();
 
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "low-power" });

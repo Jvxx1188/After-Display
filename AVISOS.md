@@ -70,7 +70,7 @@ O PyTorch inclui bibliotecas da NVIDIA (CUDA, cuDNN), sob a licença da NVIDIA.
 O texto da licença do FFmpeg está em `ffmpeg/LICENSE`, e o código-fonte dele em https://ffmpeg.org/download.html e
 https://github.com/FFmpeg/FFmpeg. O aplicativo do headset usa o carregador do [OpenXR](https://github.com/KhronosGroup/OpenXR-SDK-Source) (Apache-2.0).
 
-A tela virtual conversa com o driver [SudoVDA](https://github.com/SudoMaker/SudoVDA) (MIT/CC0), que não vem junto.
+As telas extras usam o [Virtual Display Driver](https://github.com/VirtualDrivers/Virtual-Display-Driver) 26.12.3 (MIT, Copyright (c) 2024 Virtual Display), que vai junto sem mudança nenhuma, com a licença em `driver/LICENSE`. Assinatura gratuita por [SignPath.io](https://signpath.io), certificado da [SignPath Foundation](https://signpath.org). Quem já tem o driver [SudoVDA](https://github.com/SudoMaker/SudoVDA) (MIT/CC0), que não vem junto, pode usar ele.
 
 After Display não tem ligação com a Meta, a Valve, a NVIDIA, o Virtual Desktop. As marcas são dos seus donos.
 
