@@ -74,6 +74,8 @@ A tela virtual conversa com o driver [SudoVDA](https://github.com/SudoMaker/Sudo
 
 After Display não tem ligação com a Meta, a Valve, a NVIDIA, o Virtual Desktop. As marcas são dos seus donos.
 
+O aplicativo da loja inclui o Meta Platform SDK: Copyright © Meta Platform Technologies, LLC and its affiliates. All rights reserved.
+
 ## RIFE (quadros criados por IA)
 
 `desktop3d/frames/rife.py` segue a rede RIFE 4.25, de hzwer (https://github.com/hzwer/Practical-RIFE),
