@@ -98,3 +98,8 @@ Copyright (c) 2021 hzwer; Copyright (c) 2021 HolyWu.
 > LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
+
+## AMD FidelityFX Super Resolution 1.0 (nitidez das telas)
+
+O filtro de nitidez do aplicativo do Quest segue o RCAS, da AMD (https://github.com/GPUOpen-Effects/FidelityFX-FSR).
+Licença MIT, com o mesmo texto acima: Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved.
