@@ -30,6 +30,7 @@ Windows may show a blue warning, because the program is new. Check that the file
 | **PC** | Windows 10 or 11, 64-bit |
 | **Network** | PC and headset on the same one. Best with the PC on a cable and the headset on 5 GHz or 6 GHz Wi-Fi. |
 | **3D and AI frames** | An NVIDIA graphics card, and about 2 GB more to download. Everything else works without it. |
+| **VR mode** | Steam and SteamVR on the PC, and a graphics card that runs VR games. So far tested on an RTX 3060. |
 
 ## Privacy
 

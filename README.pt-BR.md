@@ -30,6 +30,7 @@ O Windows pode mostrar um aviso azul, porque o programa é novo. Confira se o ar
 | **PC** | Windows 10 ou 11, 64 bits |
 | **Rede** | PC e headset na mesma. Melhor com o PC no cabo e o headset no Wi-Fi de 5 GHz ou 6 GHz. |
 | **3D e quadros por IA** | Uma placa NVIDIA e mais uns 2 GB para baixar. O resto funciona sem ela. |
+| **Modo VR** | Steam e SteamVR no PC, e uma placa de vídeo que rode jogos em VR. Até agora, testado em uma RTX 3060. |
 
 ## Privacidade
 
