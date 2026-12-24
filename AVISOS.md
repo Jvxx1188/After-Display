@@ -103,3 +103,13 @@ Copyright (c) 2021 hzwer; Copyright (c) 2021 HolyWu.
 
 O filtro de nitidez do aplicativo do Quest segue o RCAS, da AMD (https://github.com/GPUOpen-Effects/FidelityFX-FSR).
 Licença MIT, com o mesmo texto acima: Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved.
+
+## PawnIO e PawnIO.Modules (temperatura da CPU no headset)
+
+O arquivo PawnIO_setup.exe é o PawnIO 2.2.0 (https://github.com/namazso/PawnIO), Copyright (C) 2026 namazso <admin@namazso.eu>, sob a GNU
+General Public License 2 ou posterior, com a exceção dada pelo autor, sem mudanças. É um programa separado, instalado junto com o After Display.
+O código-fonte do driver está em https://github.com/namazso/PawnIO (versão 2.2.0). Por três anos, quem recebeu este programa também pode pedir uma cópia dele, sem custo, em support@afterdisplay.com.
+
+Os arquivos AMDFamily17.bin e IntelMSR.bin são de PawnIO.Modules 0.2.12 (https://github.com/namazso/PawnIO.Modules), Copyright (C) 2025
+namazso <admin@namazso.eu>, sob a GNU Lesser General Public License 2.1 ou posterior, sem mudanças; o código-fonte está em
+https://github.com/namazso/PawnIO.Modules/tree/0.2.12. Os textos das licenças e os arquivos ficam na pasta "sensores" do programa do PC.
