@@ -130,32 +130,66 @@ move.addEventListener("click", () => { moving = !moving; keep.set("move", moving
 
 // ---- the VR mode: the panel itself ----
 const world = one("#vr"), pane = one("#painel"), hint = one("#dica"), note = one("#recado"), theirs = one("#mao2"), tasks = all(".missoes button");
-let vr = null, opening = false, PW = 1, PH = 1, press = false, quiet = 0, said = 0;
+const fala = one("#vr .fala"); let aside = 0, vr = null, opening = false, PW = 1, PH = 1, press = false, quiet = 0, said = 0;
 const look = () => { const s = vr.state(); s[5] > 0 && s[3] < 1 && s[7] < 0 ? vr.look(s[0] > .5 ? .16 : .19, s[11] >= 0 ? -.36 : -.24) : s[4] > 0 ? vr.look(0, -.03) : vr.look(0, -.13); };
-function fitVr() { PW = pane.clientWidth; PH = pane.clientHeight; const d = Math.min(Math.min(devicePixelRatio || 1, 2) * 1.2, 2200 / PW); vr.size(PW, PH, Math.round(PW * d), Math.round(PH * d), tall.matches ? 0 : .26); }
+function fitVr() { PW = pane.clientWidth; PH = pane.clientHeight; const d = Math.min(Math.min(devicePixelRatio || 1, 2) * 1.2, 2200 / PW); vr.size(PW, PH, Math.round(PW * d), Math.round(PH * d), aside = tall.matches ? 0 : (fala.offsetLeft + fala.offsetWidth) / PW); }
 async function openVr() { opening = true; try { const { open } = await import("./painel.js"); vr = await open(pane, files + "painel/", pt, { say: t => { note.textContent = t; note.classList.add("vista"); said = 3; } }); fitVr(); hint.textContent = hint.dataset.pronto; vr.look(0, -.13); vr.key("U"); }
   catch (e) { console.warn(e); pane.hidden = true; hint.hidden = true; one(".sem").hidden = false; } }
 const spot = (w, a, b) => vr.where(w, a, b);
 function* go(w, a, b, t = .8) { let from = theirs.at || [PW * .7, PH * .85]; yield* along(t, k => { const p = spot(w, a, b); if (!p) return; const x = from[0] + (p[0] - from[0]) * k, y = from[1] + (p[1] - from[1]) * k; theirs.at = [x, y]; hand(theirs, x, y, false); vr.hand(x, y, false); }); }
 function* click(w, a, b) { yield* go(w, a, b); const [x, y] = theirs.at; hand(theirs, x, y, true); vr.hand(x, y, true); yield* wait(.14); vr.hand(x, y, false); hand(theirs, x, y, false); yield* wait(.4); }
 const S = i => vr.state()[i];
+function* carryTo(w, a, b, t = 1.1) { let [x, y] = theirs.at; const p = spot(w, a, b), c = x, d = y; vr.hand(x, y, true); hand(theirs, x, y, true); yield* wait(.15); if (p) yield* along(t, k => { x = c + (p[0] - c) * k; y = d + (p[1] - d) * k; theirs.at = [x, y]; hand(theirs, x, y, true); vr.hand(x, y, true); }); yield* wait(.2); vr.hand(x, y, false); hand(theirs, x, y, false); yield* wait(.3); }
 function* arm() { if (S(3)) { vr.key("M"); yield* wait(.4); } if (S(0) < .5) { vr.key("U"); yield* wait(.9); } }
-function* oneScreen() { if (S(4) < 1) { yield* arm(); yield* click("wrist", .12, .6); if (S(4) < 1) vr.key("1"); yield* wait(.8); } }
-function* onArm() { if (S(5) > 0) return; yield* oneScreen(); yield* go("pc0", .5, .45); let [x, y] = theirs.at; vr.hand(x, y, true); hand(theirs, x, y, true); yield* wait(.2); const w = PW * (tall.matches ? .74 : .80), h = PH * .74, a = x, b = y; yield* along(1.6, k => { x = a + (w - a) * k; y = b + (h - b) * k; theirs.at = [x, y]; hand(theirs, x, y, true); vr.hand(x, y, true); }); yield* wait(.5); vr.hand(x, y, false); hand(theirs, x, y, false); yield* wait(.3); if (S(5) < 1) vr.key("E"); vr.key("u"); yield* wait(1); }
+function* oneScreen() { if (S(4) < 1) { yield* arm(); yield* click("wrist", .692, .631); yield* click("wrist", .575, .211); if (S(4) < 1) vr.key("1"); yield* wait(.8); } }
+function* onArm() { if (S(5) > 0) return; yield* oneScreen(); yield* go("pc0", .5, .45); let [x, y] = theirs.at; vr.hand(x, y, true); hand(theirs, x, y, true); yield* wait(.2); const w = PW * (1 + aside) / 2 + PH * .11, h = PH * .75, a = x, b = y; yield* along(1.6, k => { x = a + (w - a) * k; y = b + (h - b) * k; theirs.at = [x, y]; hand(theirs, x, y, true); vr.hand(x, y, true); }); yield* wait(.5); vr.hand(x, y, false); hand(theirs, x, y, false); yield* wait(.3); if (S(5) < 1) vr.key("E"); vr.key("u"); yield* wait(1); }
 const SHOWS = [
   function* () { if (S(0) > .5) { vr.key("u"); yield* wait(.8); } vr.key("U"); yield* wait(1.2); },
+  null,  // building the panel has a guide of its own
   oneScreen, onArm,
   function* () { yield* onArm(); if (S(11) < 0) vr.key("X"); yield* wait(1.2); },
   function* () { if (S(0) > .5) { vr.key("u"); yield* wait(.5); } vr.key("c"); yield* wait(3); },
 ];
-const DONE = [s => s[0] > .9, s => s[4] > 0, s => s[5] > 0, s => s[11] >= 0 || s[13] > 0, s => s[9] === 2];
-let seenArm = false;
-tasks.forEach((b, i) => b.addEventListener("click", () => { if (!vr) return; play.stop(); release(); tasks.forEach(o => o.classList.toggle("agora", o === b)); theirs.at = null; play.start(SHOWS[i]()); if (tall.matches) pane.scrollIntoView({ block: "center" }); }));
-one("#volta").addEventListener("click", () => { if (!vr) return; play.stop(); release(); vr.key("0"); for (const b of tasks) b.classList.remove("feita", "agora"); setTimeout(() => vr.key("U"), 500); });
+const DONE = [s => s[0] > .9, s => s[24] > 0 && s[24] !== 11 && !s[22], s => s[4] > 0, s => s[5] > 0, s => s[11] >= 0 || s[13] > 0, s => s[9] === 2];
+
+// ---- the guide of the panel: it says what to touch, one thing at a time, and lends a hand to whoever stops ----
+const guide = one("#guia"), ring = one("i", guide), words = one("p", guide), dots = one("span", guide), LINES = guide.dataset.linhas.split("|");
+const led = { on: false, had: null, step: -1, idle: 0, mine: false, over: 0, tries: 0 };
+function lead(on) { led.on = on; led.had = null; led.step = -1; led.idle = led.over = led.tries = 0; led.mine = false; guide.classList.remove("vista"); if (on) { vr.key("0"); setTimeout(() => led.on && vr.key("U"), 500); } }
+const pieces = (s, kind) => Object.keys(s).filter(n => n.startsWith(kind));
+// What is next comes from how the panel is now: whoever does it in another order, or by themselves, is never sent back.
+function next(all, s) {
+  if (!s[22]) return all.customize ? [0, "customize", 1] : all["tab.settings"] ? [0, "tab.settings", 1] : null;
+  const on = pieces(all, "kind:").filter(n => all[n][4] === 1); if (!on.length) return null; led.had ??= on;
+  const chips = pieces(all, "chip:"), off = chips.find(n => all[n][4] === 0 && !/use$/.test(n)), more = s[24] - s[16];
+  if (more < 5) { if (off) return [2, chips.includes("chip:op.watts") && more === 4 && all["chip:op.watts"][4] === 0 ? "chip:op.watts" : off, 1]; const g = ["gpu", "cpu", "ram"].map(n => "piece:" + n).find(n => all[n] && !all[n][4]); if (g) return [1, g, 1]; }
+  if (!on.some(n => !led.had.includes(n))) { const k = ["volume", "mic", "net", "play"].map(n => "kind:" + n).find(n => all[n]?.[4] === 0); if (k) return [3, k, -1]; }
+  return [4, "done", 1];
+}
+function* point(name, t = .8) { const from = theirs.at || [PW * .8, PH * .85]; yield* along(t, k => { const p = vr.spots()[name]; if (!p) return; const x = from[0] + (p[0] - from[0]) * k, y = from[1] + (p[1] - from[1]) * k; theirs.at = [x, y]; hand(theirs, x, y, false); vr.hand(x, y, false); }); }
+function* help(name) {
+  yield* point(name); const [x, y] = theirs.at;
+  if (name.startsWith("kind:")) yield* carryTo("wrist-edit", .36, .47); else { hand(theirs, x, y, true); vr.hand(x, y, true); yield* wait(.14); vr.hand(x, y, false); hand(theirs, x, y, false); yield* wait(.35); }
+}
+function guiding(dt) {
+  if (!led.on) return; const s = vr.state(), all = vr.spots();
+  if (led.over) { const p = spot("wrist", .75, .01); if (p) guide.style.transform = `translate(${p[0]}px, ${p[1] - 14}px)`; guide.classList.toggle("vista", !!p); if ((led.over += dt) > 5) lead(false); return; }
+  if (led.had && !s[22]) { if (DONE[1](s)) { led.over = .01; dots.dataset.n = 5; words.textContent = LINES[5]; guide.classList.add("feito", "cima"); guide.style.setProperty("--x", "0px"); guide.style.setProperty("--y", "0px"); return; } }
+  const now_ = next(all, s); if (!now_) { guide.classList.remove("vista"); return; }
+  const [step, name, side] = now_, [x, y, w, h] = all[name], key = step + name; guide.classList.remove("feito");
+  if (led.key !== key) { led.key = key; led.idle = 0; led.tries = 0; words.textContent = LINES[name === "customize" ? 6 : step]; dots.dataset.n = step; }
+  guide.classList.add("vista"); guide.classList.toggle("longe", !!press && led.mine); guide.classList.toggle("cima", side < 0);
+  guide.style.transform = `translate(${x}px, ${y}px)`; ring.style.width = w + 12 + "px"; ring.style.height = h + 12 + "px";
+  const half = words.parentNode.offsetWidth / 2, left = tall.matches ? 10 : fala.offsetLeft + fala.offsetWidth + 12; guide.style.setProperty("--x", clamp(x, left + half, PW - 12 - half) - x + "px"); guide.style.setProperty("--y", (h / 2 + 16) * side + "px");
+  if (play.now || press) { led.idle = 0; return; }
+  if ((led.idle += dt) > (led.mine ? 7 : led.step === step ? .5 : 1.7) && led.tries < 3) { led.idle = 0; led.tries++; led.step = step; play.start(help(name)); }
+}
+tasks.forEach((b, i) => b.addEventListener("click", () => { if (!vr) return; play.stop(); release(); tasks.forEach(o => o.classList.toggle("agora", o === b)); theirs.at = null; lead(!SHOWS[i]); if (SHOWS[i]) play.start(SHOWS[i]()); if (tall.matches) pane.scrollIntoView({ block: "center" }); }));
+one("#volta").addEventListener("click", () => { if (!vr) return; play.stop(); release(); lead(false); vr.key("0"); for (const b of tasks) b.classList.remove("feita", "agora"); setTimeout(() => vr.key("U"), 500); });
 const inside = e => { const b = pane.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
 function release() { if (press && vr) vr.hand(...press, false); press = false; pane.classList.remove("pega"); }
 pane.addEventListener("touchstart", e => { if (!vr) return; const [x, y] = inside(e.touches[0]); vr.hand(x, y, false); vr.frame(.001); if (vr.state()[12]) e.preventDefault(); }, { passive: false });
-pane.addEventListener("pointerdown", e => { if (!vr || e.button) return; play.stop(); try { pane.setPointerCapture(e.pointerId); } catch { } press = inside(e); vr.hand(...press, false); vr.frame(.001); vr.hand(...press, true); pane.classList.add("pega"); });
+pane.addEventListener("pointerdown", e => { if (!vr || e.button) return; play.stop(); led.mine = true; led.idle = led.tries = 0; try { pane.setPointerCapture(e.pointerId); } catch { } press = inside(e); vr.hand(...press, false); vr.frame(.001); vr.hand(...press, true); pane.classList.add("pega"); });
 pane.addEventListener("pointermove", e => { if (!vr) return; const p = inside(e); if (press) press = p; else if (play.now) return; vr.hand(...p, !!press); });
 for (const n of ["pointerup", "pointercancel"]) pane.addEventListener(n, release);
 
@@ -186,7 +220,7 @@ function step(dt) {
   }
   document.documentElement.style.setProperty("--bate", song.beat.kick.toFixed(2));
   if (!vr && !opening && near(world, innerHeight * .8)) openVr();
-  if (vr && near(world)) { if (r && r.video.readyState > 1) { if (!near(stage)) r.film("barco"); vr.show(r.video); } if (!press) look(); vr.frame(Math.min(dt, .05)); const s = vr.state(); tasks.forEach((b, i) => { if (DONE[i](s) && near(world, -innerHeight * .3)) b.classList.add("feita"); }); }
+  if (vr && near(world)) { if (r && r.video.readyState > 1) { if (!near(stage)) r.film("barco"); vr.show(r.video); } if (!press) look(); vr.frame(Math.min(dt, .05)); guiding(dt); const s = vr.state(); tasks.forEach((b, i) => { if (DONE[i](s) && near(world, -innerHeight * .3)) b.classList.add("feita"); }); const then = play.now || led.on ? null : tasks.find(b => !b.classList.contains("feita")); tasks.forEach(b => b.classList.toggle("depois", b === then)); }
   if (said > 0 && (said -= dt) <= 0) note.classList.remove("vista");
   if (!tested && near(bars, -innerHeight * .25)) { tested = true; test(); }
   const inVr = world.getBoundingClientRect().top < innerHeight * .5; document.body.classList.toggle("no-vr", inVr); modes.forEach((m, i) => i === +inVr ? m.setAttribute("aria-current", "true") : m.removeAttribute("aria-current"));

@@ -67,6 +67,8 @@ export async function open(canvas, base, portuguese, on = {}) {
     size(w, h, rw, rh, aside) { canvas.width = rw; canvas.height = rh; x.size(w, h, rw, rh, aside); },
     show(video) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, film); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, video); },
     frame: t => x.frame(t), key: c => x.key(c.charCodeAt(0)), look: (yaw, pitch) => x.look(yaw, pitch), hand: (a, b, down) => x.hand(a, b, down ? 1 : 0), language: pt => x.language(pt ? 1 : 0),
+    // What the windows have now, each with where it is, its size, and whether it is on (-1: there is no room for it).
+    spots() { const at = x.spots(); views(); const all = {}; for (const line of new TextDecoder().decode(U8.subarray(at, U8.indexOf(0, at))).split("\n")) { const [n, ...v] = line.split("\t"); if (v.length) all[n] = v.map(Number); } return all; },
     where(window, a, b) { const t = new TextEncoder().encode(window); views(); U8.set(t, name); if (!x.where(name, t.length, a, b)) return null; const s = this.state(); return [s[30], s[31]]; },
   };
 }
