@@ -34,7 +34,7 @@ Windows may show a blue warning, because the program is new. Check that the file
 
 ## Privacy
 
-Picture, sound and commands travel encrypted between your PC and your headset, inside your own network. No account, no ads, no server of ours. [Privacy policy](https://afterdisplay.com/privacy/)
+Picture, sound and commands travel encrypted between your PC and your headset. At home they stay inside your own network, with no account. The optional Internet mode uses an account and our server. No ads. [Privacy policy](https://afterdisplay.com/privacy/)
 
 ## Something is wrong?
 

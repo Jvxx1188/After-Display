@@ -34,7 +34,7 @@ O Windows pode mostrar um aviso azul, porque o programa é novo. Confira se o ar
 
 ## Privacidade
 
-Imagem, som e comandos passam criptografados entre o seu PC e o seu headset, dentro da sua própria rede. Sem conta, sem anúncio e sem servidor nosso. [Política de privacidade](https://afterdisplay.com/pt/privacy/)
+Imagem, som e comandos passam criptografados entre o seu PC e o seu headset. Em casa ficam dentro da sua própria rede, sem conta. O modo Internet, opcional, usa uma conta e o nosso servidor. Sem anúncio. [Política de privacidade](https://afterdisplay.com/pt/privacy/)
 
 ## Deu problema?
 
