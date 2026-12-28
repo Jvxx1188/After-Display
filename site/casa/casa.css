@@ -16,7 +16,10 @@ button { cursor: pointer; border: 0; background: none } canvas { display: block 
 .espera { padding: 0 4px; color: var(--calma) } .pega { display: flex; flex-wrap: wrap; gap: 12px }
 
 .topo { position: fixed; z-index: 9; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 14px 24px; pointer-events: none }
-.topo > * { pointer-events: auto; justify-self: start } .marca { font-weight: 800; font-style: italic; font-size: 21px; text-decoration: none; text-shadow: 0 1px 12px rgb(0 0 0 / .6) }
+.topo > * { pointer-events: auto; justify-self: start }
+.assinatura { line-height: 1.2; text-shadow: 0 1px 4px #08050e, 0 1px 12px rgb(0 0 0 / .6) }
+.marca { font-weight: 800; font-style: italic; font-size: 21px; text-decoration: none }
+.autoria { margin-top: 3px; font-size: 15px } .autoria b { color: #ffdaae } .autoria span:last-of-type { display: none }
 .lado { justify-self: end; display: flex; align-items: center; gap: 18px } .lado > a:first-child { font-size: 15px; text-decoration: none; padding: 10px 0; text-shadow: 0 1px 12px rgb(0 0 0 / .8) }
 .modos { display: flex; padding: 4px; border-radius: 16px; background: rgb(13 10 22 / .82) } .modos a { display: grid; place-items: center; min-height: 44px; padding: 0 20px; border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none; color: var(--calma) }
 .modos a[aria-current] { background: rgb(var(--luz)); color: #120d20 } body.no-vr .modos a[aria-current] { background: rgb(var(--vr)) }
@@ -83,4 +86,11 @@ footer { padding: 36px clamp(24px, 6vw, 100px) 60px; font-size: 14px; color: var
   #luz { scroll-margin-top: 56svh } .tudo > div { grid-template-columns: 1fr; gap: 38px; margin-top: 36px }
   .jogo { height: auto; min-height: 0; background: #150d26 } #painel, .jogo .sem { height: 62svh; min-height: 420px; position: static } .jogo .fala { position: static; transform: none; width: auto; padding: 26px 20px 40px } .jogo .dica { position: static; max-width: none; text-align: left; padding: 14px 20px 0; color: rgb(var(--vr)) } .jogo { display: flex; flex-direction: column } .jogo .dica { order: 1 } .jogo .fala { order: 2 } .recado { left: 50%; bottom: auto; top: 52svh; width: max-content; max-width: calc(100% - 32px) }
   .barras { gap: 6px } .barra { font-size: 14px } .comando { flex-direction: column; align-items: stretch; gap: 14px } .ouve { flex-wrap: wrap }
+}
+@media (max-width: 460px) {
+  .marca { font-size: 19px } .autoria { font-size: 13px }
+  .autoria span:first-child { display: none } .autoria span:last-of-type { display: inline }
+}
+@media (max-width: 359px) {
+  .topo { padding-inline: 10px } .autoria { font-size: 12px } .lado { gap: 8px } .topo .pouco { padding-inline: 9px; font-size: 14px } .lado > a:first-child { font-size: 14px }
 }
