@@ -89,6 +89,8 @@ footer { padding: 36px clamp(24px, 6vw, 100px) 60px; font-size: 14px; color: var
 }
 @media (max-width: 460px) {
   .marca { font-size: 19px } .autoria { font-size: 13px }
+}
+@media (max-width: 389px) {
   .autoria span:first-child { display: none } .autoria span:last-of-type { display: inline }
 }
 @media (max-width: 359px) {

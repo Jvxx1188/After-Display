@@ -6,7 +6,7 @@
 
 ### The PC side of After Display, the app that puts your PC on a giant screen in your Meta Quest, with its light filling the room.
 
-[**Download for Windows**](../../releases/latest/download/AfterDisplay-Streamer-Setup.exe) · [afterdisplay.com](https://afterdisplay.com) · [Help](https://afterdisplay.com/help/)
+[**Download for Windows · 1.6.3**](../../releases/download/v1.6.3/AfterDisplay-Streamer-Setup-1.6.3.exe) · [afterdisplay.com](https://afterdisplay.com) · [Help](https://afterdisplay.com/help/)
 
 <img src="images/cover.webp" width="900" alt="A film on a screen whose edges melt into its own light">
 
@@ -16,7 +16,7 @@ The Streamer is free. It sends the picture and the sound of your PC to the **Aft
 
 ## Install
 
-1. Download and open **AfterDisplay-Streamer-Setup.exe**.
+1. Download and open **AfterDisplay-Streamer-Setup-1.6.3.exe**.
 2. Open After Display in the headset. It shows a 6-digit number.
 3. Type the number on the PC. From then on they find each other.
 

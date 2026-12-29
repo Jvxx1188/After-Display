@@ -1,6 +1,6 @@
 # Avisos e licenças
 
-O After Display usa o trabalho de muita gente. O instalador traz o `uv` e o `ffmpeg`; o resto é baixado dos endereços oficiais.
+O After Display usa o trabalho de muita gente. O instalador traz o `uv`, o `ffmpeg` e as bibliotecas do modo VR. Outras dependências são baixadas na instalação.
 
 | Parte | Licença |
 |---|---|
@@ -8,7 +8,7 @@ O After Display usa o trabalho de muita gente. O instalador traz o `uv` e o `ffm
 | Modelo [Depth Anything V2 **Small**](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf) | Apache-2.0 |
 | [Python](https://www.python.org) 3.11 | PSF-2.0 |
 | [uv](https://github.com/astral-sh/uv) (baixa e instala as partes) | MIT ou Apache-2.0 |
-| [FFmpeg](https://ffmpeg.org) 9.1, feito por [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) (um programa à parte, sem alterações) | GPL-3.0 |
+| [FFmpeg](https://ffmpeg.org) 9.1 Essentials, feito por [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) (um programa à parte, sem alterações) | GPL-3.0 |
 | annotated-types | MIT |
 | cffi | MIT |
 | comtypes | MIT |
@@ -113,3 +113,36 @@ O código-fonte do driver está em https://github.com/namazso/PawnIO (versão 2.
 Os arquivos AMDFamily17.bin e IntelMSR.bin são de PawnIO.Modules 0.2.12 (https://github.com/namazso/PawnIO.Modules), Copyright (C) 2025
 namazso <admin@namazso.eu>, sob a GNU Lesser General Public License 2.1 ou posterior, sem mudanças; o código-fonte está em
 https://github.com/namazso/PawnIO.Modules/tree/0.2.12. Os textos das licenças e os arquivos ficam na pasta "sensores" do programa do PC.
+
+## Estimativa de corpo no PC
+
+O modelo neural do PC foi treinado com a base de movimento do CMU Graphics Lab (conversão BVH de Bruce Hahne). O instalador traz as licenças e os avisos do OpenVR, do ONNX Runtime e do DirectML junto ao módulo em `vr-pc/body`. A versão do Quest não contém o modelo ou essas bibliotecas de inferência.
+
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
+
+## Controles do tutorial
+
+As malhas e texturas esquerdas do Touch do Quest 2, Touch Plus do Quest 3 e 3S e Touch Pro vêm de [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles/tree/main/packages/assets), pacote `@webxr-input-profiles/assets` 1.0.20. O aplicativo adapta enquadramento, iluminação, tamanho da textura e destaque do botão Y. Marcas identificam o equipamento correspondente. Esses recursos acompanham o app sob a licença abaixo.
+
+MIT License
+
+Copyright (c) 2019 Amazon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished
+to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice (including the next
+paragraph) shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS
+OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
