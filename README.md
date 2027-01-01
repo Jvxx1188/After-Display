@@ -6,7 +6,7 @@
 
 ### The PC side of After Display, the app that puts your PC on a giant screen in your Meta Quest, with its light filling the room.
 
-[**Download for Windows · 1.6.3**](../../releases/download/v1.6.4/AfterDisplay-Streamer-Setup-1.6.4.exe) · [afterdisplay.com](https://afterdisplay.com) · [Help](https://afterdisplay.com/help/)
+[**Download for Windows · 1.6.4**](../../releases/download/v1.6.4/AfterDisplay-Streamer-Setup-1.6.4.exe) · [afterdisplay.com](https://afterdisplay.com) · [Help](https://afterdisplay.com/help/)
 
 <img src="images/cover.webp" width="900" alt="A film on a screen whose edges melt into its own light">
 

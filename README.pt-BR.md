@@ -6,7 +6,7 @@
 
 ### A parte do PC do After Display, o app que põe o seu PC numa tela gigante no Meta Quest, com a luz dela enchendo o quarto.
 
-[**Baixar para Windows · 1.6.3**](../../releases/download/v1.6.4/AfterDisplay-Streamer-Setup-1.6.4.exe) · [afterdisplay.com](https://afterdisplay.com/pt/) · [Ajuda](https://afterdisplay.com/pt/help/)
+[**Baixar para Windows · 1.6.4**](../../releases/download/v1.6.4/AfterDisplay-Streamer-Setup-1.6.4.exe) · [afterdisplay.com](https://afterdisplay.com/pt/) · [Ajuda](https://afterdisplay.com/pt/help/)
 
 <img src="images/cover.webp" width="900" alt="Um filme numa tela com a borda derretendo na própria luz">
 
